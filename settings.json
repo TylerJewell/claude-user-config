@@ -84,6 +84,15 @@
             "command": "bash \"$HOME/.claude/hooks/pre-akka-push.sh\""
           }
         ]
+      },
+      {
+        "matcher": "Bash|PowerShell|mcp__roberts-mcp__git_worktree_add",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/pre-worktree-add.sh\""
+          }
+        ]
       }
     ]
   },

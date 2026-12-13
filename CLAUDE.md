@@ -96,6 +96,13 @@ Projects use a file-based memory at `~/.claude/projects/<project>/memory/`.
 - Stage specific files by name, never `git add -A` blindly
 - Check `git status` before any commit to confirm what will be staged
 
+## Worktrees Live Inside Their Repository
+
+A git worktree goes in `<repo>/.worktrees/<name>`, never beside the repository or in the home
+folder. `.worktrees/` is ignored globally, and the `pre-worktree-add` hook refuses any other
+destination. Remove a worktree when its work is pushed or dropped: `git worktree remove`, and if
+Windows leaves files behind, delete the folder and run `git worktree prune`.
+
 ## Finish Clean
 
 When a commit and push are done, nothing is left behind: no stash, untracked or stale file, unmerged branch, backlog list or open question carried forward. Each item is handled in the session or dropped. When Tyler says an item can be ignored, drop it, remove it from memory, and never raise it again.

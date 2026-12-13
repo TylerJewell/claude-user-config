@@ -24,6 +24,13 @@ cp "$REPO_DIR/hooks/"*.sh "$CLAUDE_DIR/hooks/"
 chmod +x "$CLAUDE_DIR/hooks/"*.sh
 echo "✓ hooks/*.sh → ~/.claude/hooks/ (executable)"
 
+# ── Global gitignore: worktrees live in <repo>/.worktrees/ ─────────────────
+GITIGNORE_GLOBAL=$(git config --global core.excludesFile || echo "$HOME/.gitignore_global")
+touch "$GITIGNORE_GLOBAL"
+grep -qx '.worktrees/' "$GITIGNORE_GLOBAL" || echo '.worktrees/' >> "$GITIGNORE_GLOBAL"
+git config --global core.excludesFile "$GITIGNORE_GLOBAL"
+echo "✓ .worktrees/ ignored globally ($GITIGNORE_GLOBAL)"
+
 # ── Skills ───────────────────────────────────────────────────────────────────
 for skill_dir in "$REPO_DIR/skills"/*/; do
     skill_name=$(basename "$skill_dir")
