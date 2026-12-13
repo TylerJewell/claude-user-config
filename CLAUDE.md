@@ -148,21 +148,44 @@ Corrections Tyler has given in more than one project, collected here so every pr
 - Never write code with SQL injection, XSS, command injection, or path traversal
 - Only validate at system boundaries — trust internal code and framework guarantees
 
-## Akka Org Pull Requests — Independent Pre-Push Review
+## Akka Org Pull Requests — Checks, Then rw-create-pr
 
-Work in a repository whose remote is in the `akka` GitHub organization gets an
-independent review before the branch is pushed for a PR. Run `/akka-pr-review`
-once the branch is complete and before `git push`.
+Before every push to akka/cli, lightbend/kalix-console, akka/akka-sdk or
+akka/ai-marketplace, run `/pre-push`: the repository's CI checks, run locally.
+Load `/design-checklist` before designing a route, data path, command or
+feature, and include it in every implementation agent's brief.
 
-The review runs in a fresh agent that is not told how the change was made, so it
-forms its own judgment about the root cause. It is read-only: it never edits,
-commits, or switches branches.
+The independent review is `/rw-create-pr`'s cold review: a fresh agent that
+sees only the diff. The push hook accepts a `pr_push_create` call whose
+`verified` records that cold review as done, in place of an `/akka-pr-review`
+report. `/akka-pr-review` remains for a push made outside the rw flow.
 
-Before that review, and before every push to akka/cli, lightbend/kalix-console,
-akka/akka-sdk or akka/ai-marketplace, run `/pre-push`: the repository's CI checks,
-run locally. The push hook refuses a push without its current report. Load
-`/design-checklist` before designing a route, data path, command or feature, and
-include it in every implementation agent's brief.
+## The rw Workflow: Claude Starts Each Command Itself
+
+Tyler does not type the rw commands. Claude recognises the moment and invokes
+the command with the Skill tool, and says in one line which one it started.
+Every repository, every session. A pull request is opened by the rw flow in
+every repository, kalix-console and akka-cli included (Tyler, 2026-12-13).
+
+| Moment | Command |
+|---|---|
+| Tyler asks for a change Claude can finish in this session | `/rw-do <ask>` |
+| The change spans sessions, needs a design decision, or touches a public command, file format, wire format or the shell | `/rw-specify <ask>` |
+| Tyler asks what is in progress, or to resume a spec (`S-N`) | `/rw-specify` or `/rw-specify S-N` |
+| Tyler hands over a larger plan to break up | `/rw-decompose` |
+| A spec's open questions need Tyler's answers | `/rw-questions S-N` |
+| A branch is finished and ready to push | `/rw-create-pr` (after `/pre-push` in the repos listed above) |
+| Tyler asks to review someone's PR, or what reviews are waiting | `/rw-pickup` |
+| A spec session is long, or before a compaction or `/clear` | `/rw-checkpoint` |
+| Tyler asks whether a spec is done | `/rw-audit-spec S-N` |
+| A spec's PR merged, or Tyler drops one | `/rw-archivist` |
+| Tyler mentions an idea for later | `/rw-idea` |
+
+Not every request is a change: questions, research, documents, films, decks,
+and console screens answered with `ask-console` stay outside the rw flow. When
+the moment is unclear, pick the smaller command (`/rw-do`). The rw commands'
+question rules govern what reaches Tyler, together with `.rw/orders.md` in the
+workspace and each repository.
 
 ## roberts-mcp tooling (prefer over Bash)
 
@@ -170,7 +193,7 @@ The `roberts-mcp` MCP server exposes narrow, purpose-built tools. Use them in pl
 they cover. Tool schemas are deferred: load one with ToolSearch, using the full name from the deferred tool list
 (`select:mcp__roberts-mcp__git_log`), before calling it.
 
-Coverage by prefix: `git_*` (everything except push, remote and bundle; `git_mv` moves or renames tracked files),
+Coverage by prefix: `git_*` (everything except remote and bundle; push only through `git_push`, `git_force_push` and `pr_push_create`, which prompt; `git_mv` moves or renames tracked files),
 `gh_*` (pr_{list,view,checks,review_comment,review_submit}, issue_{list,view,comment,create}, api GET),
 `go_*`, `gopls_*`, `cargo_*`, `rustup_*`, `mvn_*`, `sbt_*`, `docker_*`, `buf_*`, `akka_release_summary`, `jq_file`.
 

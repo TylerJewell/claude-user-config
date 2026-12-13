@@ -1,8 +1,11 @@
 #!/bin/bash
-# Fires before Bash/PowerShell tool calls. Blocks `git push` of a feature branch
+# Fires before Bash/PowerShell tool calls and roberts-mcp's push tools (git_push,
+# git_force_push, pr_push_create). Blocks a push of a feature branch
 # until the /pre-push checks report for that branch exists, is newer than the
 # branch tip and says "Checks: PASS". In an akka-org repo it also requires an
-# /akka-pr-review report that is newer than the tip and says READY TO PUSH.
+# /akka-pr-review report that is newer than the tip and says READY TO PUSH,
+# or a pr_push_create call whose `verified` records a cold review as done
+# (the rw-create-pr flow, which runs its own fresh-agent review).
 # lightbend/kalix-console needs the checks report only.
 #
 # A review written before the last few commits describes code that is no longer
@@ -19,12 +22,26 @@
 FIELDS=$($PYTHON -c "
 import json, sys
 d = json.load(sys.stdin)
-print((d.get('tool_input') or {}).get('command', '').replace(chr(10), ' '))
-print(d.get('cwd') or '')
+i = d.get('tool_input') or {}
+if 'roberts-mcp__' in (d.get('tool_name') or ''):
+    print('git push')
+    print(i.get('path') or d.get('cwd') or '')
+    print(i.get('branch') or '')
+    cold = (d.get('tool_name') or '').endswith('pr_push_create') and any(
+        'cold review' in (v.get('check') or '').lower() and v.get('status') == 'done'
+        for v in (i.get('verified') or []))
+    print('1' if cold else '')
+else:
+    print(i.get('command', '').replace(chr(10), ' '))
+    print(d.get('cwd') or '')
+    print('')
+    print('')
 " 2>/dev/null) || exit 0
 
 COMMAND=$(printf '%s\n' "$FIELDS" | sed -n 1p)
 CWD=$(printf '%s\n' "$FIELDS" | sed -n 2p)
+MCP_BRANCH=$(printf '%s\n' "$FIELDS" | sed -n 3p)
+COLD_REVIEWED=$(printf '%s\n' "$FIELDS" | sed -n 4p)
 
 case "$COMMAND" in
     *AKKA_PR_REVIEW_SKIP=1*) exit 0 ;;
@@ -41,7 +58,7 @@ case "$REMOTE" in
     *) exit 0 ;;
 esac
 
-BRANCH=$(git branch --show-current 2>/dev/null)
+BRANCH=${MCP_BRANCH:-$(git branch --show-current 2>/dev/null)}
 [ -z "$BRANCH" ] && exit 0
 
 # Pushing an integration branch isn't opening a PR, so there is nothing to review.
@@ -79,6 +96,7 @@ case "$COMMAND" in
 esac
 
 [ -n "$NEEDS_REVIEW" ] || exit 0
+[ -n "$COLD_REVIEWED" ] && exit 0
 
 block() {
     echo "BLOCKED: $1" >&2
