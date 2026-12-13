@@ -28,15 +28,20 @@ def targets():
     cmd = i.get("command") or ""
     if "worktree" not in cmd or "WORKTREE_ANYWHERE=1" in cmd:
         return
+    # A `cd` earlier in the command moves where later parts run.
+    here = cwd
     for part in cmd.replace("&&", ";").replace("||", ";").replace("\n", ";").split(";"):
         try:
             t = shlex.split(part, posix=True)
         except ValueError:
             continue
+        if t[:1] in (["cd"], ["pushd"]) and len(t) > 1:
+            here = os.path.join(here, os.path.expanduser(t[1]))
+            continue
         if "git" not in t:
             continue
         t = t[t.index("git") + 1:]
-        repo = cwd
+        repo = here
         while t and t[0].startswith("-"):
             if t[0] == "-C" and len(t) > 1:
                 repo = os.path.join(repo, t[1]); t = t[2:]
