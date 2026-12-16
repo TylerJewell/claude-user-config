@@ -194,6 +194,8 @@ the moment is unclear, pick the smaller command (`/rw-do`). The rw commands'
 question rules govern what reaches Tyler, together with `.rw/orders.md` in the
 workspace and each repository.
 
+When an rw command runs in a session whose working folder is an Akka idea-stage system, load `rw-akka`.
+
 ## roberts-mcp tooling (prefer over Bash)
 
 The `roberts-mcp` MCP server exposes narrow, purpose-built tools. Use them in place of Bash for the operations
