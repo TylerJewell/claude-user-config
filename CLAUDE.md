@@ -196,6 +196,26 @@ workspace and each repository.
 
 When an rw command runs in a session whose working folder is an Akka idea-stage system, load `rw-akka`.
 
+## The rw (akka-mcp) Workflow Stays Separate From Akka Specify
+
+robert-mcp is being renamed akka-mcp (akka/robert-mcp #8): `/am-*` commands, `.am/` folders, the
+`akka-mcp` server. Until #8 merges, the installed names are still `/rw-*` and `.rw/`. Jonas Bonér set
+its direction on 2026-12-16 (akka/robert-mcp #11), and it is the standard in every project:
+
+- akka-mcp is standalone engineering across Akka repositories. It never depends on the akka CLI, the
+  run record or the console, and never opens or closes Akka runs. Never propose a change to it that
+  does.
+- An integration with the console lives on the console's side, or in Tyler's own configuration, and
+  reads only what akka-mcp already produces: the specs at `.am/specs/<NNN>-<slug>/spec.md` (with their
+  `Status:`, `Branch:` and `PR:` lines), the PRs `pr_push_create` opens, and HQ's HTTP API.
+- A spec is identified by its repository and number (`lightbend/kalix-console S-12`) or its URL. No
+  Akka idea id is written into a spec.
+- An HQ idea is the parent of record ideas, never a copy of one. It keeps no stations, runs or
+  progress. A spec started from one carries `HQ idea: i-<id>`, never `Idea:`.
+- Each workflow keeps its own git tools: akka-mcp commits with `git_*` and pushes only through
+  `pr_push_create`; Akka station commands keep `akka_git_*`.
+- The intent log stays private to its branch until the PR.
+
 ## roberts-mcp tooling (prefer over Bash)
 
 The `roberts-mcp` MCP server exposes narrow, purpose-built tools. Use them in place of Bash for the operations
