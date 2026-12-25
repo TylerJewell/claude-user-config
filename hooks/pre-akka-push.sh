@@ -32,8 +32,24 @@ if 'roberts-mcp__' in (d.get('tool_name') or ''):
         for v in (i.get('verified') or []))
     print('1' if cold else '')
 else:
-    print(i.get('command', '').replace(chr(10), ' '))
-    print(d.get('cwd') or '')
+    import os, re, shlex
+    cmd = i.get('command', '')
+    cwd = d.get('cwd') or ''
+    # The push runs where 'git -C <dir>' or a leading 'cd <dir> &&' points, not in the session's folder.
+    try:
+        words = shlex.split(cmd.replace(chr(10), ' ; '), posix=True)
+    except ValueError:
+        words = cmd.split()
+    for k, w in enumerate(words):
+        if w == 'cd' and k + 1 < len(words):
+            cwd = os.path.join(cwd, os.path.expanduser(words[k + 1]))
+        if w == 'git' and k + 2 < len(words) and words[k + 1] == '-C':
+            for j in range(k + 3, min(k + 6, len(words))):
+                if words[j] == 'push':
+                    cwd = os.path.join(cwd, os.path.expanduser(words[k + 2]))
+                    break
+    print(cmd.replace(chr(10), ' '))
+    print(cwd)
     print('')
     print('')
 " 2>/dev/null) || exit 0
@@ -45,7 +61,7 @@ COLD_REVIEWED=$(printf '%s\n' "$FIELDS" | sed -n 4p)
 
 case "$COMMAND" in
     *AKKA_PR_REVIEW_SKIP=1*) exit 0 ;;
-    *"git push"*) ;;
+    *"git push"*|*"git -C "*" push"*) ;;
     *) exit 0 ;;
 esac
 

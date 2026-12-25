@@ -39,6 +39,16 @@ for skill_dir in "$REPO_DIR/skills"/*/; do
     echo "✓ skills/$skill_name/ → ~/.claude/skills/$skill_name/"
 done
 
+# ── project memory ─────────────────────────────────────────────────────────
+# Folder names are Claude's project keys, so they match only where the project has the same path.
+# Files that already exist are kept: a machine's own memory can be newer than this copy.
+for mem_dir in "$REPO_DIR/memory"/*/; do
+    project_key=$(basename "$mem_dir")
+    mkdir -p "$CLAUDE_DIR/projects/$project_key/memory"
+    cp -n "$mem_dir"*.md "$CLAUDE_DIR/projects/$project_key/memory/" || true
+    echo "✓ memory/$project_key/ → ~/.claude/projects/$project_key/memory/ (existing files kept)"
+done
+
 # ── roberts-mcp (clone, build, register, install assets) ────────────────────
 # The repository is akka/robert-mcp; the binary and the MCP server are named
 # roberts-mcp. It is cloned as a subdirectory of this repo (gitignored) and

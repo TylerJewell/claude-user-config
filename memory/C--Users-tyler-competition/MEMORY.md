@@ -1,0 +1,131 @@
+- [Brand Palette](reference_brand_palette.md) — Akka colors: River Blue #00DBDD links, Spark Yellow #FFCE4A accent, red/green bad/good
+- [Mobile Screenshot Harness](reference_mobile_screenshot_harness.md) — audit slide mobile render via headless-Edge harness; redraw diagrams, don't scale tiny
+- [Product vs Solutions](project_product_vs_offerings.md) — AI platform that scales AI; never "one offering"; solutions never standalone; SDK no cost claim
+- [Say Less](feedback_say_less.md) — no quips, hype or padding; declarative facts only
+- [No X-across-Y Slogans](feedback_no_x_across_y_slogans.md) — only "one Platform, four Solutions"; invent no "Every X, one Y"
+- [v2 Collateral Program](project_v2_collateral_program.md) — v1 tagged 2026-07-18; v2 order decks → positioning → battlecards
+- [Akka Demo Skill](project_demo_skill.md) — /akka:demo skill for personalized sales presentations
+- [No Browser Auto-Open](feedback_no_browser_open.md) — never launch a browser unless asked, for that request only
+- [Deck Pre-commit Cleanup](feedback_deck_precommit_cleanup.md) — before deck commits: numbering, no orphans, id consistency, regenerate
+- [LangGraph Durability](feedback_langchain_langgraph_durability.md) — LangGraph has checkpoint persistence; Akka's edge is the substrate
+- [Battlecards Refresh 2026-06](project_battlecards_refresh.md) — Specify delivery overlay backed out; Specify = tooling only
+- [Dojo Public Use Cleared](feedback_no_dojo_public.md) — Dojo may be named publicly since 2026-07-27
+- [Battlecard Language Style](feedback_battlecard_style.md) — declarative, sourced, top-down; rules in battlecard-style-guide.md
+- [No Fluree in Public](feedback_no_fluree_public.md) — never name Fluree; describe the semantic layer by capability
+- [Reduced Motion On](feedback_reduced_motion.md) — Tyler's machine has prefers-reduced-motion; test motion with the guard off
+- [Industry Pages](project_industry_pages.md) — SEO vertical pages in website/, FS exemplar + 5 verticals, no CTAs
+- [AI Regulatory Corpus](reference_ai_regulatory_corpus.md) — explainability/framework/regulations; recount at publish time
+- [SAFR Framework](reference_safr.md) — Safeguards for Agentic Finance at Runtime; maps to Akka primitives
+- [Marketing Copy Style](feedback_marketing_copy_style.md) — plain FS/CEO language, no comparisons, no CTAs
+- [Public Comparison Language](feedback_public_comparison_language.md) — banned words; "Akka Agentic AI Platform"; never imply Akka runs rivals' agents
+- [HubSpot Port Rules](reference_hubspot_port_rules.md) — HUBSPOT_PORT_RULES.md; no translateY on intro fades; PgDn subtracts 78px
+- [Calculator Port Source](reference_calculator_port_source.md) — port from ~/calculator/physical.html working tree only
+- [No Akka Possessive](feedback_no_akka_possessive.md) — never "Akka's X"
+- [Local Previews Only](feedback_local_previews_only.md) — render blog previews locally; never publish via port.py unless asked
+- [Never Insert My Words](feedback_never_insert_my_words.md) — never write prose into Tyler's documents or restructure them
+- [No ExtProc Naming](feedback_no_extproc_naming.md) — never name gateway callout contracts publicly
+- [AI Cost Article](project_ai_cost_article.md) — "15 Techniques" live on /blog; HubSpot post is the only copy
+- [Table Balancer](reference_table_balancer.md) — balance-rtbl.js in scratchpad; data-balance="off" opts out
+- [No 2025 Design Sources](feedback_no_2025_design_sources.md) — no 2025 templates; Doc restyles follow the AAO white paper skin
+- [Google Doc Restyle Tool](reference_gdoc_restyle.md) — tools/gdoc-restyle rebuilds a Doc via .docx upload
+- [Console Tour](project_console_tour.md) — akka.io/platform/tour (58 shots); home band rotates 8 stills
+- [Tour Sections](feedback_tour_sections.md) — four sections only: Platform, Specify, Verify, Optimize
+- [Site Refresh 2026-10](project_site_refresh_2026_10.md) — Wave 1 published 2026-10-13; Waves 2-4 pending
+- [Specify Is Tooling](feedback_specify_is_tooling.md) — never a delivery engagement or fixed price
+- [Corpus Counts Live](feedback_corpus_counts_live.md) — recount regulations at publish time
+- [Console Terminology Wins](feedback_console_terminology_wins.md) — copy uses the console's terms; ask before changing tour titles
+- [akka.ai Harness List](feedback_akka_ai_harness_list.md) — the akka.ai playbook is the supported-harness list
+- [Solutions Through Platform](feedback_solutions_valued_through_platform.md) — one definition per solution, valued through the platform
+- [No Pricing in Positioning](feedback_no_pricing_in_positioning.md) — no prices, minimums or "fixed price"
+- [Unreleased As Shipping](feedback_unreleased_as_shipping.md) — treat unreleased capabilities as shipping in copy
+- [Company Age](feedback_company_age.md) — "since 2009", never a count of years
+- [Impact, Not Mechanism](feedback_impact_not_mechanism.md) — copy states impact; Verify line now the deck's "Apply AI controls to any system."
+- [No Barred Eyebrows](feedback_no_bar_eyebrows.md) — sections open on a headline with a yellow accent phrase
+- [No Code on Product Pages](feedback_no_code_product_pages.md) — no snippets or identifiers on product pages
+- [Proof Points](feedback_proof_points.md) — no customer stories on product pages; every figure needs a primary source
+- [Voice Gate Bypass](feedback_voice_gate_bypass.md) — --no-verify OK only when pre-existing copy fails the prose gate
+- [GitHub Push 408](reference_github_push_408.md) — competition push needs http.postBuffer=157286400
+- [SDK No Cost Claim](feedback_sdk_no_cost_claim.md) — never say the SDK lowers any cost
+- [Verify 79% Stat](feedback_verify_79_stat.md) — leave the 79% tile; never audit it again
+- [Product Pages Study](project_product_pages_study.md) — 2026-10-26 study; 12 decisions await Tyler
+- [Competitor Refresh 2026-10](project_competitor_refresh_2026_10.md) — comparisons and battlecards live 2026-10-27
+- [Home Video Band](project_home_video_band.md) — demo film on home and /demo; port_home_video.py then port_demo_page.py
+- [No Risk Survey](feedback_no_risk_survey.md) — never link or embed the risk survey on akka.io
+- [BAE Edgewing Page](project_bae_edgewing_page.md) — akka.io/bae link-only film page; sources in _internal/bae
+- [Positioning Refresh 2026-11](project_positioning_refresh_2026_11.md) — published 2026-11-15, commit 1fd7159
+- [Films Built Here](project_film_migration.md) — films and engine live in website/demo; ai-console supplies screens
+- [Voice Breath Conditioning](film_voice_breath_conditioning.md) — one ElevenLabs clip per sentence; voice Bnd74uonOEZYmdUm8SZs
+- [Demo Video Runbook](film_demo_video.md) — website/demo/README.md; eleven_v4, 192 kbps
+- [Storytelling Mechanisms](film_storytelling_mechanisms.md) — console as the stage; website/demo/storytelling.md
+- [Film Visual Rules](film_akka_visual_rules.md) — no rule bars, Instrument Sans, no chapter numbers
+- [Film Deck Language](film_deck_language.md) — complete sentences, engineering statements, never selling
+- [Positioning in Films](film_akka_positioning_in_films.md) — real console screens, composed from components
+- [ROI Film Page](project_roi_page.md) — akka.io/roi; website/README.md is the site inventory
+- [RBC Overview Page](project_rbc_overview_page.md) — taken down 2026-11-21; sources in _internal/rbc
+- [Platform Narrative 2026-11](project_platform_narrative_2026_11.md) — research in _internal/positioning/2026-11-platform-narrative
+- [Modernize Console Film](project_modernize_console_film.md) — website/demo/modernize-console; 10:22 cut live on /modernize
+- [Film Still Camera](film_still_camera.md) — camera holds still; framing changes by dissolve only
+- [Film Explains, Not Argues](film_explain_not_argue.md) — narration explains each step; say traceability once
+- [Film Even Motion](film_even_motion.md) — no stops or pace steps at beat boundaries; run stops.py
+- [Home Refresh 2026-11](project_home_refresh_2026_11.md) — published 2026-11-19, commit b607a3e
+- [About Akka Conversion](project_about_akka_conversion.md) — demo film converted and published 2026-11-19
+- [No Double Render](feedback_no_double_render.md) — publish films from the review-quality render
+- [Calculator Takeover](project_calculator_takeover.md) — calculator repo handed over 2026-11-21
+- [Film Gentle Pace](film_gentle_pace.md) — slow eased scrolls, one transcript turn at a time
+- [Film Full Screen First](film_full_screen_first.md) — open screens whole; record 1920x1080
+- [Film Wrap-up and UX](film_wrap_up_and_ux.md) — end on recap and closing card
+- [Work Google Drive](reference_work_gdrive.md) — G:\My Drive\tyler\work; copy only on request
+- [Modernize Film on akka.io](project_modernize_film_site.md) — /modernize and film band published 2026-11-22
+- [Optimize Films](project_optimize_films.md) — commercial approved 2026-11-24; walkthrough in progress
+- [Film Executive Language](film_executive_language.md) — commercials speak in the executive's terms
+- [Economics of Modernization](project_economics_of_modernization.md) — CIO article; storyboard in website/demo
+- [Simple Figures, Spoken Words](feedback_simple_figures_spoken_words.md) — one idea per figure, no analyst wording
+- [Phone HTML Size](reference_phone_html_size.md) — phone app renders HTML under ~0.5 MB; no PDFs; MP4 for motion
+- [Executive Titles](feedback_executive_titles.md) — no percentages in titles; never announce proof
+- [Manulife Modernization Cases](project_manulife_modernization_cases.md) — article names no customer; rank and industry only
+- [Film Table Screens](film_table_screens_smaller_window.md) — table pages recorded at 1280x720
+- [Modernize Film v4](project_modernize_film_v4.md) — v5 being built in 4 segments
+- [Verify Films](project_verify_films.md) — 3-min commercial + 15-min demo; storyboard first
+- [Manulife Verify Film](project_manulife_verify_film.md) — global Verify rollout film; sources in _internal/manulife-verify
+- [Film Native Photographs](film_native_photographs.md) — console photos at exactly half size or captured at shown size
+- [No Score Rest](film_no_score_rest.md) — never cut music to silence before a line
+- [No Answer Key](feedback_no_answer_key.md) — never "answer key"; Specify compares old and new for parity
+- [Platform Overview Scope](feedback_platform_overview_scope.md) — exec overview 12 slides; what Akka is first
+- [Customer Proof Points](project_customer_proof_points.md) — Coupang, Dojo named; CCS Medical not cleared to name; bank never named
+- [Exec Plain Cause and Effect](feedback_exec_plain_cause_effect.md) — plain cause and effect; no aphorisms
+- [Where Akka Runs](project_where_akka_runs.md) — customer VPC on 5 clouds, data centre, sovereign, air-gapped late 2026
+- [No Approval Claim](feedback_no_approval_claim.md) — never sell an Approve stage
+- [No PDF Copies](feedback_no_pdf_copies.md) — no PDF beside an HTML deliverable
+- [One Picture Per Slide](feedback_one_picture_per_slide.md) — slides build to one settled frame
+- [No Single-Bar Emphasis](feedback_no_single_bar_emphasis.md) — no coloured edge bars; internal docs dark Akka styling
+- [Rollout Challenge Framing](feedback_rollout_challenge_framing.md) — challenges are obligations; Ship = migration plan
+- [Six Nines Is an Option](feedback_six_nines_is_an_option.md) — six nines is the active-active option, not every system
+- [CLI PR Reviewer](feedback_cli_pr_reviewer.md) — every akka/cli PR requests Magnus (mblund)
+- [Retarget Before Merging a Stack Base](feedback_retarget_before_merging_stack_base.md) — retarget stacked PRs to main first, or --delete-branch closes them
+- [Migration Strategy Research](project_migration_strategy_research.md) — 2026-12-07 six-stage study in _internal/positioning/2026-12-migration-strategies
+- [Migration Observability Design](project_migration_observability.md) — 2026-12-08 design, research and 13 mocks; all questions settled 2026-12-10; plan and issues next when asked
+- [CLI Carries Instructions](project_cli_carries_instructions.md) — #363/#364 in CLI 3.0.87; marketplace #57 waits on akka/cli #377 in a CLI release
+- [Verify Hosted Services](project_verify_hosted_services.md) — epic #17772 (one service, design decisions in it); mocks wave 1 awaits review
+- [Probe Observability Research](project_probe_observability_research.md) — 2026-12-07 study; 4 decisions made
+- [Discovery Probes Issues](project_discovery_probes_issues.md) — epic #17750; CLI waves merged; console #2113, #2117 merged 2026-12-10
+- [Verify Review Report File](feedback_verify_review_report_file.md) — head the review report before an akka push; never touch it
+- [Link to Originating Issue](feedback_link_to_originating_issue.md) — PRs and follow-up issues link back; new issues become sub-issues
+- [Optimize Feedback 17810](project_optimize_feedback_17810.md) — issues filed, reply posted 2026-12-10; #2126 merged 2026-12-11; #2127 waits on CLI release
+- [Mock Standard](feedback_mock_standard.md) — full local-console pages, console style, pink labels that say what each part does
+- [Migration Router](project_migration_router.md) — new IP: a migration-only gateway in platform infra, own lifecycle; phase 3; keep internal
+- [Idea Fleets](project_idea_fleets.md) — "My ideas": stage 1 = one person, all ideas, locally; org later; dovetails with robert-mcp
+- [Merge When Approved](feedback_merge_when_approved.md) — merge Tyler's PRs once approved and CI green; hold stated release order
+- [Slide Words Only](feedback_slide_words_only.md) — only on-slide deck text is approved; never source copy from the talk track
+- [Session State](project_session_state.md) — open items waiting on Tyler, saved 2026-12-12 before a reboot
+- [Serial Delivery, Not Waiting](feedback_serial_delivery_not_waiting.md) — never "removes waiting"; show the serial plan-to-migrate structure transformed
+- [IT Delivery Slide](project_it_delivery_slide.md) — removed from the deck 2026-12-16 (Tyler); never bare "IT delivery"; road now only on slide 15
+- [Plain-Spoken Blog Voice](feedback_plain_spoken_blog_voice.md) — study last 6 akka.io posts before drafting; no analyst compressions; CAIO champions the approach
+- [Home Layout Fixed](feedback_home_layout_fixed.md) — home keeps its layout and band order; light wording edits only
+- [Positioning v3 Decisions](project_positioning_v3_decisions.md) — 2026-12-12: 1A 2C 3A 4A 5A; deck words win, incl. Verify line
+- [No Footnotes on Web Pages](feedback_no_footnotes_on_web_pages.md) — pages and web slides carry no footnotes, source lines or notes; blogs keep notes
+- [IT Solutions Delivery Article](project_it_solutions_delivery_article.md) — live on akka.io/blog 2026-12-12; set publishDate on API-created posts
+- [Product Page Films](project_product_page_films.md) — 90 s commercial + 3 min animated/console demo per product page; 2026-12-13
+- [Product Page Rules](feedback_product_page_rules.md) — free scroll, CTAs ≤24 chars, yellow on the key idea, 1 s linger
+- [AI Platform Definition Slide](project_ai_platform_definition_slide.md) — deck slide `define` (slide 3 of 20, source in the tracked deck); compact map whose parts open; how to commit the deck
+- [Competition Commit Hook](reference_competition_commit_hook.md) — git_commit tool times out on the 46 s pre-commit build; check build-all.py is a no-op, then commit through Bash
+- [roberts-mcp Reconnect](reference_roberts_mcp_reconnect.md) — missing pr_push_create or git_push means a stale server process; Tyler reconnects with /mcp
