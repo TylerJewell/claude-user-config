@@ -167,6 +167,23 @@ sees only the diff. The push hook accepts a `pr_push_create` call whose
 `verified` records that cold review as done, in place of an `/akka-pr-review`
 report. `/akka-pr-review` remains for a push made outside the rw flow.
 
+## A Merged Pull Request Closes Its Issue
+
+Issues for akka/cli, lightbend/kalix-console and akka/ai-marketplace live in
+lightbend/kalix. A PR names its issue with the full repository, so that GitHub
+closes it on merge to the default branch (Tyler, 2026-12-26):
+
+- A PR that completes an issue has the line `Closes lightbend/kalix#N`. "Refs",
+  "Issue:" and "Part of" never close anything.
+- A PR that does part of an issue says `Part of lightbend/kalix#N`, and the last
+  PR for that issue says `Closes`. Work a PR leaves for later is a new issue,
+  named in the PR.
+- An epic closes only when every child issue is closed.
+- After a merge (when `/rw-archivist` runs, or Tyler says a PR merged), check
+  that each issue it completes is closed. An issue still open is closed with a
+  comment naming the merged PRs. An issue someone else opened is closed only
+  after asking.
+
 ## The rw Workflow: Claude Starts Each Command Itself
 
 Tyler does not type the rw commands. Claude recognises the moment and invokes
