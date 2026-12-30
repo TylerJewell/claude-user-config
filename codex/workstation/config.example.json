@@ -1,0 +1,23 @@
+{
+  "profile": "your-sso-profile",
+  "region": "us-west-2",
+  "account": "REPLACE_WITH_ACCOUNT",
+  "instance": "REPLACE_WITH_INSTANCE",
+  "type": "m8a.4xlarge",
+  "group": "REPLACE_WITH_DEDICATED_GROUP",
+  "client_id": "REPLACE_CLIENT",
+  "host_key": "ssh-ed25519 REPLACE_WITH_VERIFIED_PUBLIC_HOST_KEY",
+  "user": "ubuntu",
+  "timer": "dev-station",
+  "projects": {
+    "demo": {
+      "root": "C:/src/demo",
+      "bin": "/opt/jdk/bin:/opt/maven/bin",
+      "env": {"JAVA_HOME": "/opt/jdk"},
+      "jobs": {
+        "test": "mvn -B -ntp test",
+        "build": "mvn -B -ntp clean verify"
+      }
+    }
+  }
+}

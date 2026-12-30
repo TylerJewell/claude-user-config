@@ -1,1 +1,6 @@
 /robert-mcp/
+/codex/workstation/config.json
+/codex/workstation/__pycache__/
+/codex/workstation/*.pem
+/codex/workstation/*.pub
+/codex/workstation/*.log

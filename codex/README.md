@@ -1,5 +1,8 @@
 # Codex user configuration
 
+For optional remote builds, see [Run builds on a durable AWS workstation](workstation/).
+The separate installer leaves your AWS profile and project mappings on the laptop.
+
 Portable Codex configuration for Tyler's laptops. This keeps reusable settings
 in git while leaving secrets, history, logs, sessions, and local state in
 `~/.codex` only.
