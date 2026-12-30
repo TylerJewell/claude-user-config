@@ -94,9 +94,17 @@ def serve():
     print("READY", flush=True)
     for line in stream:
         req = json.loads(line)
+        if req.get("op"):
+            import library
+            with active():
+                library.dispatch(req, stream)
+            continue
         if not re.fullmatch("[a-zA-Z0-9][a-zA-Z0-9._-]*", req["name"]):
             raise ValueError("Invalid project")
-        root = Path.home() / "dev-station" / req["name"]
+        client = req["client"]
+        if not re.fullmatch("[a-zA-Z0-9-]{8,40}", client):
+            raise ValueError("Invalid client")
+        root = Path.home() / "station-builds" / client / req["name"]
         root.mkdir(parents=True, exist_ok=True)
         os.chdir(root)
         with active() as lock, (root.parent / (root.name + ".lock")).open("a") as busy:
@@ -107,6 +115,16 @@ def serve():
                         raise RuntimeError("Refusing to initialize over an existing project")
                     git("init", "-q", "--object-format=sha1")
                     git("config", "gc.auto", "0")
+                    # Use the managed object store as a read-only seed for this
+                    # isolated build. The index and all generated files stay private.
+                    source = Path.home() / "station-library" / (root.name + ".git")
+                    if (source / "HEAD").is_file() and subprocess.call(
+                            ["git", "--git-dir", source, "rev-parse", "--verify", "--quiet", "HEAD"],
+                            stdout=subprocess.DEVNULL) == 0:
+                        Path(".git/objects/info/alternates").write_text(str(source / "objects") + "\n")
+                        first = git("--git-dir", str(source), "rev-parse", "HEAD^{tree}").decode()
+                        git("read-tree", "-u", "-m", git("write-tree").decode(), first)
+                        git("update-ref", "refs/station/source", first)
                 sync(stream)
             elif not Path(".git").exists():
                 raise RuntimeError("Run a sync first")

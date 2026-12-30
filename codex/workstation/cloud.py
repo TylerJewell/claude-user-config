@@ -1,5 +1,7 @@
 """Control a dedicated, existing, single-user EC2 workstation via local SSO."""
 import base64
+import gzip
+import json
 from contextlib import contextmanager
 import ipaddress
 import os
@@ -10,6 +12,7 @@ import subprocess as sp
 import tempfile
 import time
 import urllib.request
+from locking import locked
 
 import boto3
 
@@ -78,7 +81,15 @@ class Station:
         self.cleanup()
         grant = dict(CidrIp=f"{address}/32", Description=self.prefix + secrets.token_hex(6))
         rule = dict(IpProtocol="tcp", FromPort=22, ToPort=22, IpRanges=[grant])
-        result = self.ec.authorize_security_group_ingress(GroupId=group, IpPermissions=[rule])
+        from botocore.exceptions import ClientError
+        for attempt in range(15):
+            try:
+                result = self.ec.authorize_security_group_ingress(GroupId=group, IpPermissions=[rule])
+                break
+            except ClientError as err:
+                if err.response["Error"]["Code"] != "InvalidPermission.Duplicate" or attempt == 14:
+                    raise
+                time.sleep(2)
         try:
             yield
         finally:
@@ -101,7 +112,11 @@ class Station:
                 "-o", "GlobalKnownHostsFile=" + os.devnull, "-o", "IdentitiesOnly=yes",
                 "-o", "ForwardAgent=no", "-o", "BatchMode=yes", "-o", "ConnectTimeout=7",
                 "-o", "ServerAliveInterval=15", user + "@" + host]
-        worker = base64.b64encode(Path(__file__).with_name("worker.py").read_bytes()).decode()
+        src = Path(__file__).parent
+        code = ("import sys,types\nlib=types.ModuleType('library')\nsys.modules['library']=lib\n"
+                "exec(" + repr((src / "library.py").read_bytes()) + ",lib.__dict__)\n"
+                + (src / "worker.py").read_text(encoding="utf8"))
+        worker = base64.b64encode(gzip.compress(code.encode())).decode()
         timer = self.cfg.get("timer", "dev-station")
         if timer not in ("dev-station", "feedback-stop"):
             raise ValueError("Unknown idle timer")
@@ -110,7 +125,7 @@ class Station:
         command = (f"systemctl is-enabled --quiet {timer}.timer && "
                    f"systemctl is-active --quiet {timer}.timer && {probe} || "
                    "{ echo 'Required idle timer is inactive' >&2; exit 73; }; "
-                   "exec python3 -u -c \"import base64;exec(base64.b64decode('" + worker + "'))\"")
+                   "exec python3 -u -c \"import base64,gzip;exec(gzip.decompress(base64.b64decode('" + worker + "')))\"")
         result = self.connect.send_ssh_public_key(
             InstanceId=self.instance, InstanceOSUser=user,
             SSHPublicKey=key.with_suffix(".pub").read_text().strip(),
@@ -132,19 +147,20 @@ class Station:
                 raise RuntimeError("SSH worker failed its startup checks")
             time.sleep(3)
 
-    @contextmanager
-    def session(self):
+    def open_worker(self):
         item = self.info()
         state = item["State"]["Name"]
+        if state == "pending":
+            self.wait("running")
+            item = self.info()
+            state = "running"
         if state == "stopping":
             self.wait("stopped")
             state = "stopped"
-        started = False
         proc = None
         try:
             if state == "stopped":
-                change, = self.ec.start_instances(**self.ids)["StartingInstances"]
-                started = change["PreviousState"]["Name"] == "stopped"
+                self.ec.start_instances(**self.ids)
                 self.wait("running")
                 item = self.info()
             elif state != "running":
@@ -155,10 +171,20 @@ class Station:
             if proc:
                 proc.kill()
                 proc.wait()
-            if started:
-                self.stop()
+            # A second laptop may already be working. Leave shutdown to the timer.
             raise
+        return proc
+
+    @contextmanager
+    def session(self):
+        # Serialize only EC2 startup and the temporary /32, never project jobs.
+        with locked(Path.home() / ".config/dev-station" / (self.instance + ".lock")):
+            proc = self.open_worker()
         try:
+            proc.stdin.write(b'{"op":"list","name":"inventory"}\n')
+            proc.stdin.flush()
+            self.projects = json.loads(proc.stdout.readline())["projects"]
+            proc.station_client = self.cfg["client_id"]
             yield proc
         finally:
             try:

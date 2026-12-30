@@ -10,6 +10,7 @@ import subprocess as sp
 import sys
 import tempfile
 import time
+import projects
 
 CONFIG = Path.home() / ".config/dev-station/config.json"
 
@@ -64,7 +65,7 @@ def request(proc, name, project, command="", sync=True, artifact=None):
     started = time.monotonic()
     tree = snapshot(project["root"]) if sync else None
     marker = secrets.token_hex(16)
-    req = dict(name=name, sync=sync, command=command, marker=marker,
+    req = dict(name=name, client=proc.station_client, sync=sync, command=command, marker=marker,
                env=project.get("env", {}), bin=project.get("bin", ""),
                get=artifact[0] if artifact else None)
     proc.stdin.write(json.dumps(req).encode() + b"\n")
@@ -99,6 +100,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG)
     subs = parser.add_subparsers(dest="action", required=True)
+    for action in ("enroll", "register"):
+        sub = subs.add_parser(action)
+        sub.add_argument("--profile", required=True)
+        sub.add_argument("--region", required=True)
+    subs.add_parser("discover", aliases=["list"])
+    sub = subs.add_parser("pull")
+    sub.add_argument("name")
+    sub.add_argument("destination", nargs="?")
+    sub = subs.add_parser("save")
+    sub.add_argument("name")
+    sub.add_argument("--root")
+    sub.add_argument("--include-recipe", action="store_true")
+    sub = subs.add_parser("fork")
+    sub.add_argument("parent")
+    sub.add_argument("name")
+    sub = subs.add_parser("desktop")
+    sub.add_argument("name")
+    sub.add_argument("--count", type=int, choices=[6, 7, 8], default=8)
+    sub.add_argument("--windows", type=int, choices=[1, 2], default=2)
+    sub.add_argument("--launch", action="store_true")
     for action in ("status", "start", "stop", "cleanup", "sync", "run", "job", "shell", "get"):
         sub = subs.add_parser(action)
         if action in ("sync", "run", "job", "shell", "get"):
@@ -112,11 +133,24 @@ def main():
             sub.add_argument("source")
             sub.add_argument("destination")
     args = parser.parse_args()
+    if args.action in ("enroll", "register"):
+        projects.enrollment(args.profile, args.region, args.config, args.action == "register")
+        if args.action == "register":
+            return 0
     cfg = json.loads(args.config.read_text(encoding="utf-8-sig"))
     if not re.fullmatch("[a-zA-Z0-9-]{8,40}", cfg["client_id"]):
         parser.error("Choose a unique client_id for this laptop")
     project = None
+    for attr in ("name", "project"):
+        if getattr(args, attr, None) == ".":
+            matches = [key for key, item in cfg["projects"].items()
+                       if Path.cwd().is_relative_to(Path(item["root"]).resolve())]
+            if len(matches) != 1:
+                parser.error("Run inside a mapped project or use its name")
+            setattr(args, attr, matches[0])
     if hasattr(args, "project"):
+        if args.project not in cfg["projects"]:
+            parser.error("Use station discover, then station pull " + args.project)
         project = cfg["projects"][args.project]
         if args.action == "job":
             for key in args.jobs:
@@ -144,8 +178,26 @@ def main():
         return 0
     with cloud.session() as proc:
         print(f"Ready in {time.monotonic()-started:.2f}s | idle stop 30 min", file=sys.stderr)
-        if args.action == "start":
+        catalog = cloud.projects
+        if args.action in ("start", "discover", "list", "enroll"):
+            projects.show(catalog, cfg)
             return 0
+        if args.action == "save":
+            projects.save(proc, catalog, args.config, args.name, args.root, args.include_recipe)
+            return 0
+        if args.action in ("pull", "fork"):
+            if args.action == "fork":
+                projects.fork(proc, catalog, args.parent, args.name)
+            projects.pull(proc, catalog, args.config, args.name, getattr(args, "destination", None))
+            return 0
+        if args.action == "desktop":
+            import desktop
+            desktop.prepare(proc, catalog, args)
+            return 0
+        if args.project in catalog:
+            tip = catalog[args.project]["head"]
+            if project.get("last_head") != tip:
+                print("Shared HEAD changed. Check station discover before saving.", file=sys.stderr)
         if args.action == "job":
             for key in args.jobs:
                 print("Running", key, file=sys.stderr)

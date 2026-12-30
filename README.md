@@ -24,7 +24,7 @@ Tyler's portable Claude Code and Codex user configuration - global instructions,
 | `akka-mcp-gateway` (registered by `install.sh`) | `~/.claude.json` at user scope | Company MCP gateway at `https://mcp.akka.services/mcp` — Slack, Gmail, Google Calendar, Google Drive, HubSpot, Okta, and Groundcover. Requires the `claude` CLI on PATH. Authentication is per-machine: run `/mcp` and sign in through Okta. |
 | `robert-mcp/` (cloned, gitignored) | Builds `roberts-mcp`, registers it in `~/.claude.json` as the `roberts-mcp` server, symlinks `rw-*` assets into `~/.claude/` | Narrow MCP dev tools (git/go/cargo/mvn/sbt/gh/docker/buf/jq/akka) and the `rw-*` spec pipeline commands. Requires Go on PATH; on Windows, requires Developer Mode enabled for symlink creation. Restart Claude Code after an update. |
 | `codex/` | `~/.codex` and project roots | Portable Codex MCP/config templates and AGENTS.md guidance |
-| [codex/workstation/](codex/workstation/) | Optional `station` command | Keep Codex local and run builds on a durable EC2 workstation with a 30-minute idle stop |
+| [codex/workstation/](codex/workstation/) | Optional `station` command | Discover and share Git projects across laptops, run isolated remote builds and open six to eight local Codex panes |
 | `install-codex.ps1` | run from repo root | Windows Codex installer; preserves local config and secrets |
 | `install-codex.sh` | run from repo root | macOS/Linux/Git Bash Codex installer; preserves local config and secrets |
 | `templates/.claudeignore.template` | copy to project root | Ignore generated Angular chunk files |

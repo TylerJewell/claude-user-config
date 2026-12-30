@@ -1,7 +1,7 @@
 # Codex user configuration
 
-For optional remote builds, see [Run builds on a durable AWS workstation](workstation/).
-The separate installer leaves your AWS profile and project mappings on the laptop.
+For workstation projects, follow [Share projects and run builds on a durable AWS workstation](workstation/).
+Run the workstation installer with `--codex` for scoped discovery, remote builds and cross-laptop handoff guidance. The optional Windows Terminal launcher prepares independent checkouts for up to eight Codex panes.
 
 Portable Codex configuration for Tyler's laptops. This keeps reusable settings
 in git while leaving secrets, history, logs, sessions, and local state in
