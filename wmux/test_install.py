@@ -23,7 +23,7 @@ class WmuxInstallTest(unittest.TestCase):
         for name in ("wmux", "wmux-efforts"):
             path = self.appdata / name / "settings.json"
             self.assertEqual(json.loads(path.read_bytes()), {
-                "wmux-shortcuts": {"toggleZoom": {"key": "Enter", "ctrl": True}}
+                "wmux-shortcuts": {"toggleZoom": {"key": "Enter", "ctrl": True, "shift": True}}
             })
         install(self.home, self.appdata)
         self.assertEqual(list(self.home.rglob("*.bak.*")), [])
@@ -33,21 +33,21 @@ class WmuxInstallTest(unittest.TestCase):
         self.config.write_bytes(b"[terminal]\nfont-size = 15\n")
         self.profile.parent.mkdir(parents=True)
         local = {"theme": "light", "wmux-shortcuts": {
-            "toggleZoom": {"key": "Enter", "ctrl": True, "shift": True},
+            "toggleZoom": {"key": "Enter", "ctrl": True, "alt": True},
             "copy": {"key": "c", "ctrl": True},
         }}
         original = json.dumps(local).encode()
         self.profile.write_bytes(original)
         install(self.home, self.appdata)
         install(self.home, self.appdata)
-        del local["wmux-shortcuts"]["toggleZoom"]["shift"]
+        local["wmux-shortcuts"]["toggleZoom"] = {"key": "Enter", "ctrl": True, "shift": True}
         self.assertEqual(json.loads(self.profile.read_bytes()), local)
         self.assertEqual(self.config.read_bytes(), b"[terminal]\nfont-size = 15\n")
         self.assertEqual([p.read_bytes() for p in self.home.rglob("*.bak.*")], [original])
 
     def test_conflict_and_invalid_json_leave_profile_intact(self):
         self.profile.parent.mkdir(parents=True)
-        for raw in (b'{"wmux-shortcuts":{"copy":{"key":"Enter","ctrl":true,"shift":false}}}',
+        for raw in (b'{"wmux-shortcuts":{"copy":{"key":"Enter","ctrl":true,"shift":true}}}',
                     b'{invalid'):
             self.profile.write_bytes(raw)
             with self.assertRaises(ValueError):

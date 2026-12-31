@@ -24,7 +24,7 @@ Tyler's portable Claude Code and Codex user configuration - global instructions,
 | `akka-mcp-gateway` (registered by `install.sh`) | `~/.claude.json` at user scope | Company MCP gateway at `https://mcp.akka.services/mcp` — Slack, Gmail, Google Calendar, Google Drive, HubSpot, Okta, and Groundcover. Requires the `claude` CLI on PATH. Authentication is per-machine: run `/mcp` and sign in through Okta. |
 | `robert-mcp/` (cloned, gitignored) | Builds `roberts-mcp`, registers it in `~/.claude.json` as the `roberts-mcp` server, symlinks `rw-*` assets into `~/.claude/` | Narrow MCP dev tools (git/go/cargo/mvn/sbt/gh/docker/buf/jq/akka) and the `rw-*` spec pipeline commands. Requires Go on PATH; on Windows, requires Developer Mode enabled for symlink creation. Restart Claude Code after an update. |
 | `codex/` | `~/.codex` and project roots | Portable Codex MCP/config templates and AGENTS.md guidance |
-| [wmux/](wmux/) | `~/.wmux/config.toml` and wmux profile settings on Windows | Ctrl+Enter for pane zoom, Cascadia Mono, inactive pane dimming and six efforts color schemes |
+| [wmux/](wmux/) | `~/.wmux/config.toml` and wmux profile settings on Windows | Pane zoom with an optional Ctrl+Enter helper, Cascadia Mono, inactive pane dimming and six efforts color schemes |
 | [codex/workstation/](codex/workstation/) | Optional `station` command | Discover and share Git projects across laptops, run isolated remote builds and open six to eight local Codex panes |
 | `install-codex.ps1` | run from repo root | Windows Codex installer; preserves local config and secrets |
 | `install-codex.sh` | run from repo root | macOS/Linux/Git Bash Codex installer; preserves local config and secrets |
@@ -67,7 +67,7 @@ Codex command approvals are intentionally documented in `codex/command-approvals
 
 ### wmux on Windows
 
-Press **Ctrl+Enter** to zoom the focused pane. Press it again to restore the layout.
+Press **Ctrl+Shift+Enter** to zoom the focused pane. Press it again to restore the layout.
 The Claude installer (including SessionStart sync) and both Codex installers apply
 [`wmux/shortcuts.json`](wmux/shortcuts.json) to the default and `efforts` profiles
 under `%APPDATA%`. Restart a running wmux to load changes.
@@ -80,10 +80,23 @@ py -3 wmux/install.py
 ```
 
 The installer backs up changed settings beside the original file and preserves
-other shortcuts. If a different action already uses Ctrl+Enter, free that shortcut
+other shortcuts. If a different action already uses Ctrl+Shift+Enter, free that shortcut
 in wmux Settings and rerun the installer. It copies [`wmux/config.toml`](wmux/config.toml)
 only when `~/.wmux/config.toml` is absent. Existing themes stay local.
 Install wmux separately. Sessions, pane layouts, launchers and credentials stay on each machine.
+
+#### Ctrl+Enter in terminal panes
+
+wmux 2.76 accepts Ctrl+Enter in Settings but [passes it to the shell](https://github.com/amirlehmam/wmux/blob/v2.76.0/src/renderer/utils/shortcut-binding.ts#L62-L102).
+Keep Toggle zoom bound to Ctrl+Shift+Enter. To use **Ctrl+Enter** too, run this
+once in a PowerShell pane of the wmux window you want to control.
+
+```powershell
+Start-Process -WindowStyle Hidden -FilePath py.exe -ArgumentList '-3', ('"' + "$HOME\claude-user-config\wmux\ctrl_enter.py" + '"')
+```
+
+The helper translates Ctrl+Enter to Ctrl+Shift+Enter while that window has focus.
+It exits when the window closes. The installers leave startup settings alone.
 
 ## Subagents
 

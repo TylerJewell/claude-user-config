@@ -25,7 +25,7 @@ def update_shortcuts(path, shared, dry_run):
         if action not in shared and any(chord(binding) == chord(b) for b in shared.values()):
             raise ValueError(f"Shortcut already assigned to {action} in {path}")
 
-    # Replace each entire binding so an old Shift modifier cannot survive.
+    # Replace the entire binding so an old modifier cannot survive.
     if all(shortcuts.get(action) == binding for action, binding in shared.items()):
         return
     if dry_run:
