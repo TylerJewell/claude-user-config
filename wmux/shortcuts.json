@@ -1,0 +1,6 @@
+{
+  "toggleZoom": {
+    "key": "Enter",
+    "ctrl": true
+  }
+}

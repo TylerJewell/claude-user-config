@@ -1,0 +1,62 @@
+[terminal]
+font-family = "Cascadia Mono"
+font-size = 11
+
+[appearance]
+inactive-pane-dim = 8
+
+# All efforts pane colors. Keep the original backgrounds and ANSI accents.
+
+[terminal.colors.schemes.efforts-assure]
+background = "#0c2113"
+foreground = "#b4c6bb"
+cursor = "#50fa7b"
+cursor-text = "#0c2113"
+selection-background = "#1b4025"
+selection-foreground = "#eaffea"
+palette = ["#061406", "#ff5a5a", "#50fa7b", "#f1fa8c", "#82b3ff", "#ff79c6", "#8be9fd", "#b4c6bb", "#567c62", "#ff7a7a", "#7fff9e", "#ffffa5", "#a0c3ff", "#ff92df", "#a4ffff", "#c2d1c8"]
+
+[terminal.colors.schemes.efforts-benchmark]
+background = "#2b1c05"
+foreground = "#cbbfae"
+cursor = "#ffcf5a"
+cursor-text = "#2b1c05"
+selection-background = "#5a3b12"
+selection-foreground = "#fff2cc"
+palette = ["#1c1203", "#ff8b5a", "#b7d86a", "#ffcf5a", "#82b3ff", "#c48dff", "#94e2d5", "#cbbfae", "#8a6d3b", "#ffa071", "#d7ef87", "#ffea00", "#a0c3ff", "#d7a9ff", "#a4ffff", "#d5cbbd"]
+
+[terminal.colors.schemes.efforts-verify]
+background = "#122637"
+foreground = "#b9c4cf"
+cursor = "#ffc600"
+cursor-text = "#122637"
+selection-background = "#ff000075"
+selection-foreground = "#ffffff"
+palette = ["#000000", "#ff0000", "#38de21", "#ffe50a", "#1460d2", "#ff005d", "#00bbbb", "#b9c4cf", "#555555", "#f40e17", "#3bd01d", "#edc809", "#5555ff", "#ff55ff", "#6ae3fa", "#c8d1da"]
+
+[terminal.colors.schemes.efforts-specify]
+background = "#002b36"
+foreground = "#839496"
+cursor = "#93a1a1"
+cursor-text = "#002b36"
+selection-background = "#073642"
+selection-foreground = "#93a1a1"
+palette = ["#073642", "#dc322f", "#859900", "#b58900", "#268bd2", "#d33682", "#2aa198", "#abbfc0", "#002b36", "#cb4b16", "#586e75", "#657b83", "#839496", "#6c71c4", "#93a1a1", "#b9ccce"]
+
+[terminal.colors.schemes.efforts-marketing]
+background = "#262335"
+foreground = "#c3bdce"
+cursor = "#ff7edb"
+cursor-text = "#262335"
+selection-background = "#34294f"
+selection-foreground = "#ffffff"
+palette = ["#000000", "#fe4450", "#72f1b8", "#fede5d", "#03edf9", "#ff7edb", "#36f9f6", "#c3bdce", "#495495", "#fe4450", "#72f1b8", "#fff951", "#3f9cf1", "#ff7edb", "#57e2e5", "#d0cbda"]
+
+[terminal.colors.schemes.efforts-smb]
+background = "#2b0b0b"
+foreground = "#cbbaba"
+cursor = "#ff5555"
+cursor-text = "#2b0b0b"
+selection-background = "#5a1a1a"
+selection-foreground = "#ffeaea"
+palette = ["#1a0404", "#ff5555", "#8ac58a", "#ffcf5a", "#7ab3ff", "#ff79c6", "#8be9fd", "#cbbaba", "#ff8a8a", "#ff6e6e", "#a6e22e", "#ffea00", "#9ac1ff", "#ff92df", "#a4ffff", "#d6c9c9"]

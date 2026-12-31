@@ -124,6 +124,12 @@ if [ -n "$PROJECT_PATH" ]; then
   install_project_template "$CODEX_SOURCE/AGENTS.md.template" "$PROJECT_PATH/AGENTS.md" "project AGENTS.md"
 fi
 
+if [[ "$OSTYPE" == msys* || "$OSTYPE" == cygwin* ]]; then
+  wmux_args=()
+  if [ "$DRY_RUN" -eq 1 ]; then wmux_args+=(--dry-run); fi
+  $PYTHON "$REPO_DIR/wmux/install.py" "${wmux_args[@]}"
+fi
+
 echo ""
 if [ "$DRY_RUN" -eq 1 ]; then
   echo "Dry run complete. No files were changed."

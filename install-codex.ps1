@@ -105,6 +105,18 @@ if ($ProjectPath -and $ProjectPath.Trim().Length -gt 0) {
     -Label "project AGENTS.md"
 }
 
+if ($env:OS -eq "Windows_NT") {
+  $wmuxInstaller = Join-Path $RepoDir "wmux/install.py"
+  $wmuxArgs = @()
+  if ($WhatIf) { $wmuxArgs += "--dry-run" }
+  if (Get-Command py.exe -ErrorAction SilentlyContinue) {
+    & py.exe -3 $wmuxInstaller @wmuxArgs
+    if ($LASTEXITCODE -ne 0) { throw "Could not install wmux preferences." }
+  } else {
+    Write-Warning "Skipping wmux preferences. Run python wmux/install.py with Python 3."
+  }
+}
+
 Write-Host ""
 if ($WhatIf) {
   Write-Host "Dry run complete. No files were changed."

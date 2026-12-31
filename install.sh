@@ -256,6 +256,15 @@ PYEOF
     echo "✓ settings.json deep-merge complete"
 fi
 
+if [[ "$OSTYPE" == msys* || "$OSTYPE" == cygwin* ]]; then
+    . "$REPO_DIR/hooks/_python.sh"
+    if [ -n "$PYTHON" ]; then
+        $PYTHON "$REPO_DIR/wmux/install.py"
+    else
+        echo "Skipping wmux preferences because Python 3 is unavailable."
+    fi
+fi
+
 # ── Summary ──────────────────────────────────────────────────────────────────
 echo ""
 echo "Done! Restart Claude Code for hook changes to take effect."
